@@ -1,0 +1,110 @@
+/* ============================================================
+   Estilos del Conversor de Divisas
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+.cuerpo {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    color: #1f2933;
+}
+
+.contenedor {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+}
+
+.encabezado p {
+    margin: 6px 0 0;
+    opacity: 0.85;
+}
+
+/* ---------- Paneles ---------- */
+.panel-entrada,
+.panel-resultado,
+.panel-historial {
+    margin-bottom: 20px;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.rejilla {
+    width: 100%;
+}
+
+.rejilla td {
+    vertical-align: middle;
+}
+
+/* ---------- Boton ---------- */
+.boton-convertir {
+    margin-top: 16px;
+    width: 100%;
+}
+
+/* ---------- Resultado ---------- */
+.resultado-texto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.15rem;
+    padding: 8px 0;
+}
+
+.resultado-texto .origen {
+    color: #475569;
+}
+
+.resultado-texto .destino {
+    color: #047857;
+    font-weight: 700;
+}
+
+.resultado-texto .flecha {
+    font-size: 1.5rem;
+    color: #2563eb;
+}
+
+/* ---------- Tabla de historial ---------- */
+.tabla {
+    width: 100%;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    margin-top: 24px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 480px) {
+    .encabezado h1 {
+        font-size: 1.5rem;
+    }
+    .resultado-texto {
+        font-size: 1rem;
+    }
+}

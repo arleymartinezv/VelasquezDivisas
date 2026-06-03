@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Descriptor de configuracion de JSF 4.0.
+    En esta aplicacion no se requiere navegacion explicita ni managed beans
+    declarativos (se usa CDI con @Named), por lo que va practicamente vacio,
+    pero su presencia confirma que el proyecto es una aplicacion JSF.
+-->
+<faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                  https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd"
+              version="4.0">
+
+</faces-config>

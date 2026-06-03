@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Conversor de Divisas COP - USD</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+
+<h:body styleClass="cuerpo">
+
+    <div class="contenedor">
+
+        <header class="encabezado">
+            <h1>Conversor de Divisas</h1>
+            <p>Pesos Colombianos (COP) &#8596; Dólares Estadounidenses (USD)</p>
+        </header>
+
+        <h:form id="formConversion">
+
+            <p:panel header="Datos de la Conversión" styleClass="panel-entrada">
+
+                <p:messages id="mensajes" showDetail="true" closable="true"/>
+
+                <h:panelGrid columns="2" cellpadding="8" styleClass="rejilla">
+
+                    <p:outputLabel for="monto" value="Monto:"/>
+                    <p:inputNumber id="monto"
+                                   value="#{conversionBean.monto}"
+                                   minValue="0.01"
+                                   decimalPlaces="2"
+                                   required="true"
+                                   requiredMessage="Debe ingresar un monto."
+                                   placeholder="Ingrese el valor">
+
+                        <f:validateRequired/>
+                    </p:inputNumber>
+
+                    <p:outputLabel for="origen" value="Divisa de origen:"/>
+                    <p:selectOneMenu id="origen"
+                                     value="#{conversionBean.divisaOrigen}">
+                        <f:selectItems value="#{conversionBean.divisasDisponibles}"
+                                       var="d"
+                                       itemValue="#{d}"
+                                       itemLabel="#{d.etiqueta}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="destino" value="Divisa de destino:"/>
+                    <p:selectOneMenu id="destino"
+                                     value="#{conversionBean.divisaDestino}">
+                        <f:selectItems value="#{conversionBean.divisasDisponibles}"
+                                       var="d"
+                                       itemValue="#{d}"
+                                       itemLabel="#{d.etiqueta}"/>
+                    </p:selectOneMenu>
+
+                </h:panelGrid>
+
+                <p:commandButton value="Convertir"
+                                 icon="pi pi-sync"
+                                 action="#{conversionBean.convertir}"
+                                 update="mensajes panelResultado tablaHistorial"
+                                 styleClass="boton-convertir"/>
+
+            </p:panel>
+
+            <p:outputPanel id="panelResultado">
+                <p:panel header="Resultado"
+                         rendered="#{not empty conversionBean.resultado}"
+                         styleClass="panel-resultado">
+                    <div class="resultado-texto">
+                        <span class="origen">
+                            #{conversionBean.resultado.divisaOrigen.simbolo}
+                            #{conversionBean.resultado.montoOrigenFormateado}
+                            #{conversionBean.resultado.divisaOrigen}
+                        </span>
+                        <span class="flecha">&#10141;</span>
+                        <span class="destino">
+                            #{conversionBean.resultado.divisaDestino.simbolo}
+                            #{conversionBean.resultado.montoDestinoFormateado}
+                            #{conversionBean.resultado.divisaDestino}
+                        </span>
+                    </div>
+                </p:panel>
+            </p:outputPanel>
+
+
+            <p:panel header="Historial (últimas 5 conversiones)"
+                     styleClass="panel-historial">
+                <p:dataTable id="tablaHistorial"
+                             value="#{conversionBean.historial}"
+                             var="c"
+                             emptyMessage="Aún no se han realizado conversiones."
+                             styleClass="tabla">
+
+                    <p:column headerText="Hora">
+                        <h:outputText value="#{c.horaFormateada}"/>
+                    </p:column>
+
+                    <p:column headerText="Valor Inicial">
+                        <h:outputText value="#{c.divisaOrigen.simbolo} #{c.montoOrigenFormateado} #{c.divisaOrigen}"/>
+                    </p:column>
+
+                    <p:column headerText="Valor Convertido">
+                        <h:outputText value="#{c.divisaDestino.simbolo} #{c.montoDestinoFormateado} #{c.divisaDestino}"/>
+                    </p:column>
+
+                </p:dataTable>
+            </p:panel>
+
+        </h:form>
+
+        <footer class="pie">
+            <p>Universidad Distrital Francisco José de Caldas &#8226;
+               Programación Avanzada &#8226; Brayan Arley Vélasquez Martínez</p>
+        </footer>
+
+    </div>
+
+</h:body>
+</html>
